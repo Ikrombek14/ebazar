@@ -41,12 +41,12 @@ AI bilan ishlashdan oldin unga shuni yozing:
 | Kim | GitHub | Rol | Branch | Tegishli fayllar |
 |---|---|---|---|---|
 | **Ikrom** | @Ikrombek14 | Team Lead | `main` | PR review, merge |
-| **J.S** | — | DevOps / Deploy | `feature/devops` | `.github/workflows/`, deploy sozlamalari |
+| **J.S** | @sattorovj756-create | DevOps / Deploy | `feature/devops` | `.github/workflows/`, deploy sozlamalari |
 | **Mirzoxid** | @mirzoxid89 | UI/UX dizayner | `design/ui` | `docs/design/`, `frontend/public/` |
 | **Ibrohim** | @iboshchik | Frontend: xaridor qismi | `feature/front-katalog` | `frontend/src/app/(shop)/`, `frontend/src/components/shop/`, `frontend/src/lib/cart.ts` |
 | **Doniyor** | @sagdullayevdoniyor20-lgtm | Frontend: kirish + sotuvchi panel | `feature/front-seller` | `frontend/src/app/(auth)/`, `frontend/src/app/seller/`, `frontend/src/app/orders/`, `frontend/src/lib/auth.ts` |
-| **Abdulloh** | — | Backend: baza + auth | `feature/db-auth` | `backend/prisma/`, `backend/src/routes/auth.js`, `backend/src/middleware/`, `backend/src/db.js` |
-| **Muzaffar** | — | Backend: mahsulotlar | `feature/products-api` | `backend/src/routes/products.js`, `backend/src/routes/categories.js` |
+| **Abdulloh** | @abdujaliliy | Backend: baza + auth | `feature/db-auth` | `backend/prisma/`, `backend/src/routes/auth.js`, `backend/src/middleware/`, `backend/src/db.js` |
+| **Muzaffar** | @mabbosov12-hub | Backend: mahsulotlar | `feature/products-api` | `backend/src/routes/products.js`, `backend/src/routes/categories.js` |
 | **Samandar** | @samandarraxmatov725-hub | Backend: buyurtmalar | `feature/orders-api` | `backend/src/routes/orders.js`, `backend/src/telegram.js` |
 | **MuhammadAli** | @mxamidullaev858-art | Dokumentatsiya | `docs/hujjatlar` | `README.md`, `docs/` |
 | **No Name** | @muhammadfotih975-del | QA (test) | `qa/test` | `docs/TEST.md`, GitHub Issues |
