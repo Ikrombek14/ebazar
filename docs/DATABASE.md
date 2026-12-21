@@ -12,4 +12,4 @@ Abdulloh shu jadvallarni Prisma'da yozadi (`backend/prisma/schema.prisma`). Noml
 
 `order_items.title` va `price` buyurtma paytidagi qiymat sifatida saqlanadi (keyin mahsulot narxi o'zgarsa ham eski buyurtma buzilmaydi).
 
-**Seed** (`npm run seed`): 5 ta kategoriya, 1 ta sotuvchi (`+998900000001` / `123456`), 1 ta xaridor (`+998900000002` / `123456`), 1 ta admin, 15 ta mahsulot.
+**Seed** (`npm run seed`): 5 ta kategoriya, 1 ta sotuvchi (`+998900000001` / `123456`), 1 ta xaridor (`+998900000002` / `123456`), 1 ta admin (`+998900000003` / `123456`), 40 ta mahsulot (har kategoriyada 8 tadan, korzinka.uz asosida).

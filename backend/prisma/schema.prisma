@@ -1,0 +1,96 @@
+// EGASI: Abdulloh
+// Manba: docs/DATABASE.md. Jadval va maydon nomlarini o'zgartirmang, API shartnomasi shularga tayanadi.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  buyer
+  seller
+  admin
+}
+
+enum OrderStatus {
+  new
+  shipping
+  delivered
+  cancelled
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  phone        String    @unique
+  passwordHash String
+  role         Role      @default(buyer)
+  createdAt    DateTime  @default(now())
+  products     Product[]
+  orders       Order[]
+
+  @@map("users")
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String
+  slug     String    @unique
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          Int         @id @default(autoincrement())
+  title       String
+  description String      @default("")
+  price       Int // so'm, butun son
+  stock       Int         @default(0)
+  image       String // masalan: /uploads/apelsin.webp
+  categoryId  Int
+  sellerId    Int
+  createdAt   DateTime    @default(now())
+  category    Category    @relation(fields: [categoryId], references: [id])
+  seller      User        @relation(fields: [sellerId], references: [id])
+  orderItems  OrderItem[]
+
+  @@index([categoryId])
+  @@index([sellerId])
+  @@map("products")
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  buyerId      Int
+  customerName String
+  phone        String
+  address      String
+  total        Int
+  status       OrderStatus @default(new)
+  createdAt    DateTime    @default(now())
+  buyer        User        @relation(fields: [buyerId], references: [id])
+  items        OrderItem[]
+
+  @@index([buyerId])
+  @@map("orders")
+}
+
+// title va price buyurtma paytidagi qiymat: keyin mahsulot o'zgarsa ham eski buyurtma buzilmaydi.
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  title     String
+  price     Int
+  quantity  Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
