@@ -26,10 +26,19 @@ npm install
 npm run dev            # http://localhost:3000
 ```
 
-Keyin o'z branch'ingizni oching (nomi pastdagi jadvalda):
+Har kimning branch'i **tayyor ochilgan** (nomi pastdagi jadvalda). Shunga o'ting:
 ```bash
-git checkout -b feature/<sizning-branch>
+git checkout <sizning-branch>        # masalan: git checkout feature/front-katalog
 ```
+
+Ishlagan sari faqat **o'z branch'ingizga** push qiling:
+```bash
+git add .
+git commit -m "feat: savat sahifasi"
+git push                             # o'z branch'ingizga ketadi
+```
+
+Vazifa tayyor bo'lsa, GitHub'da **Pull Request** oching: `o'z branch'ingiz → main`. Ikrom ko'rib, `main`ga yig'adi.
 
 AI bilan ishlashdan oldin unga shuni yozing:
 > "Avval `AGENTS.md`, `ROADMAP.md` va `docs/API.md` ni o'qi. Men <ism>man, rolim <rol>. Faqat o'zimga tegishli fayllarni o'zgartir."
@@ -169,7 +178,7 @@ Abdullohning baza PR'i merge bo'lguncha endpointlarni yozib turing.
 ## 4. Ish qoidalari
 
 1. `main`ga to'g'ridan-to'g'ri push **qilinmaydi**. Faqat PR orqali, Ikrom merge qiladi.
-2. Ishni boshlashdan oldin: `git pull origin main`, keyin `git merge main` (o'z branch'ingizda).
+2. Har merge'dan keyin (13:00, 17:00) yangi kodni oling: o'z branch'ingizda `git pull origin main`.
 3. Commit xabari: `feat: savat sahifasi`, `fix: login xatosi`, `docs: API yangilandi`.
 4. Kichik-kichik commit qiling, har 1–2 soatda push qiling.
 5. `.env` faylini **hech qachon** commit qilmang. Parollar faqat shaxsiy xabarda.
