@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ebazar — dizayn ko'rgazmasi</title>
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0e7490;--hover:#155e75;--secondary:#e3f1f4;--highlight:#f5a524;--surface:#f5f8f9;--text:#14262e;--muted:#56686f;--border:#dce5e8;--input:#7c9098;--danger:#c62828}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:400 16px/1.5 Onest,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 64px}
+header{border-bottom:1px solid var(--border)}
+header div{max-width:1000px;margin:auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+header img{height:32px;display:block}
+h1{font-size:28px;line-height:1.2;margin:16px 0 4px}h2{font-size:20px;margin:40px 0 14px}
+p{margin:0}.muted{color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{height:64px;border-radius:10px;border:1px solid var(--border);margin-bottom:6px}
+.btn{height:44px;padding:0 20px;border-radius:10px;border:1px solid transparent;font:600 16px Onest,system-ui,sans-serif;cursor:pointer}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.p{background:var(--primary);color:#fff}.p:hover{background:var(--hover)}
+.s{background:var(--secondary);color:var(--hover)}.o{background:#fff;border-color:var(--input);color:var(--text)}.d{background:var(--danger);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tag{padding:3px 10px;border-radius:99px;font-size:14px;font-weight:600}
+.cart{position:relative;font-weight:600;padding-right:30px}.cart b{position:absolute;right:0;top:0;background:var(--highlight);border-radius:99px;min-width:24px;text-align:center;font-size:14px;line-height:24px}
+.card{border:1px solid var(--border);border-radius:14px;overflow:hidden;width:240px;max-width:100%}
+.ph{height:170px;background:var(--surface);display:grid;place-items:center}.ph img{width:56px;opacity:.35}
+.card>div:last-child{padding:14px}.price{font-weight:700;font-size:18px;margin:6px 0 12px}.card .btn{width:100%}
+.form{width:320px;max-width:100%}label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input{width:100%;height:44px;border:1px solid var(--input);border-radius:10px;padding:0 14px;font:inherit;color:inherit}
+input.bad{border-color:var(--danger)}.err{color:var(--danger);font-size:14px;margin:6px 0 16px}
+</style>
+</head>
+<body>
+<header><div><img src="../../frontend/public/logo.svg" alt="Ebazar"><span class="cart">Savat <b>3</b></span></div></header>
+<main>
+<h1>Dizayn ko'rgazmasi</h1><p class="muted">Aniq qiymatlar: docs/design/README.md</p>
+<h2>Ranglar</h2><div class="grid" id="c"></div>
+<h2>Tugmalar</h2><div class="row"><button class="btn p">Savatga qo'shish</button><button class="btn s">Tahrirlash</button><button class="btn o">Bekor qilish</button><button class="btn d">O'chirish</button><button class="btn p" disabled>Sotuvda yo'q</button></div>
+<h2>Buyurtma statuslari</h2><div class="row"><span class="tag" style="color:#8a5200;background:#fff3dc">Yangi</span><span class="tag" style="color:#155e75;background:#e3f1f4">Yo'lda</span><span class="tag" style="color:#1f7a4d;background:#e6f4ec">Yetkazildi</span><span class="tag" style="color:#c62828;background:#fdecec">Bekor qilindi</span></div>
+<h2>Karta va forma</h2>
+<div class="row" style="gap:32px;align-items:flex-start">
+<div class="card"><div class="ph"><img src="../../frontend/public/logo-mark.svg" alt=""></div><div><p>Samsung Galaxy A55</p><p class="muted">Texno Do'kon</p><p class="price">4 500 000 so'm</p><button class="btn p">Savatga qo'shish</button></div></div>
+<div class="form"><label for="n">Ism</label><input id="n" placeholder="Ismingiz"><p style="height:16px"></p><label for="t">Telefon</label><input id="t" class="bad" value="+998 90" aria-invalid="true" aria-describedby="e"><p class="err" id="e">Telefon raqamini to'liq kiriting</p><button class="btn p" style="width:100%">Buyurtma berish</button></div>
+</div>
+<h2>Logo</h2><div class="row" style="gap:28px"><img src="../../frontend/public/logo.svg" alt="Ebazar" height="64"><img src="../../frontend/public/logo-mark.svg" alt="" height="64"><img src="../../frontend/public/logo-mark.svg" alt="" height="32"><img src="../../frontend/public/logo-mark.svg" alt="" height="16"></div>
+</main>
+<script>
+c.innerHTML=[["primary","#0E7490"],["primary hover","#155E75"],["secondary","#E3F1F4"],["highlight","#F5A524"],["background","#FFFFFF"],["surface","#F5F8F9"],["text","#14262E"],["text muted","#56686F"],["border","#DCE5E8"],["input border","#7C9098"],["danger","#C62828"]].map(([n,h])=>`<div><div class="sw" style="background:${h}"></div>${n}<div class="muted">${h}</div></div>`).join("")
+</script>
+</body>
+</html>
