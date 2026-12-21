@@ -1,5 +1,18 @@
 // EGASI: Doniyor — ROADMAP.md, 6-vazifa
-export default async function Page({ params }: PageProps<"/seller/products/[id]/edit">) {
-  const { id } = await params;
-  return <main className="p-8">Mahsulot #{id} ni tahrirlash (tez orada)</main>;
+import { Suspense } from "react";
+import { PageHeader, Spinner } from "../../../_components/ui";
+import { EditProduct } from "./EditProduct";
+import { SellerOnly } from "../../../_components/SellerShell";
+
+export default function Page() {
+  return (
+    <>
+      <PageHeader title="Mahsulotni tahrirlash" />
+      <Suspense fallback={<Spinner />}>
+        <SellerOnly>
+          <EditProduct />
+        </SellerOnly>
+      </Suspense>
+    </>
+  );
 }
