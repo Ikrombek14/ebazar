@@ -20,7 +20,7 @@
 | Kafolat | 3–6 oy, almashtirish/qaytarish |
 | Veb-sayt / onlayn sotuv | **Yo'q** — shu loyiha ular uchun |
 | Domen | **SavdoGo** (boshliq o'zi sozlaydi) |
-| To'lov (Payme/Click) | Boshliq oxirida o'zi sozlaydi |
+| To'lov (Payme/Click) | Ikrom (boshliq) oxirida o'zi sozlaydi |
 
 **Hozirgi sotuv logikasi:** Telegram post → telefon qo'ng'iroq → qo'lda kelishuv → yetkazish.
 **Maqsad:** sayt/panel orqali onlayn buyurtma → avtomatik hisob-kitob.
@@ -146,8 +146,8 @@ order_items(id, orderId, productId, title, price, quantity)
 | Bosqich | Ishlar | Ega |
 |---|---|---|
 | **1. InBazar integratsiyasi** | InBazar katalogini yuklash (10 filial, real tovarlar), filial manzillari, kafolat matnlari | Ikrom + MuhammadAli |
-| **2. To'lov** | **Payme / Click** — boshliq o'zi sozlaydi (merchant kalitlari) | Boshliq |
-| **3. Domen** | **SavdoGo** domeniga ulash, HTTPS | J.S + Boshliq |
+| **2. To'lov** | **Payme / Click** — boshliq o'zi sozlaydi (merchant kalitlari) | Ikrom (boshliq) |
+| **3. Domen** | **SavdoGo** domeniga ulash, HTTPS | J.S + Ikrom (boshliq) |
 | **4. Telegram** | Yangi buyurtma → kanal/botga xabar (`src/telegram.js`) | Samandar (bonus) |
 | **5. Bildirishnoma** | SMS (Eskiz.uz) yoki Telegram orqali status xabari | Samandar |
 | **6. Mobil ilova** | Flutter/React Native (alohida sprint) | Jamoa kelishadi |
@@ -172,7 +172,7 @@ order_items(id, orderId, productId, title, price, quantity)
 | Savol | Holat |
 |---|---|
 | Domen nomi | ✅ **SavdoGo** — boshliq sozlaydi |
-| Payme/Click | ✅ Boshliq **oxirida** o'zi sozlaydi |
+| Payme/Click | ✅ Ikrom (boshliq) **oxirida** o'zi sozlaydi |
 | InBazar filiallar ro'yxati | ⏳ CSV kerak (`@Adres_inbazar` dan) |
 | Kuryer logikasi | ⏳ MVP'da qo'lda, keyin avtomatlashtirish |
 | Mobil ilova muddati | ⏳ Jamoa kelishadi |

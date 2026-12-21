@@ -1,15 +1,15 @@
 # ROLLAR — kim nima qiladi (tez qo'llanma)
 
 > **Yangi qo'shilsangiz:** shu faylni o'qing → o'z ismingizni toping → `git checkout -b <branch>` → vazifangizni boshlang.
-> Batafsil kunlik jadval → [ROADMAP.md](../ROADMAP.md) · AI uchun qoidalar → [AGENTS.md](../AGENTS.md)
+> Batafsil kunlik jadval → [ROADMAP.md](../ROADMAP.md) · AI uchun qoidalar → [AGENTS.md](../AGENTS.md) · Xavfsizlik → [SECURITY.md](SECURITY.md)
 
 ---
 
-## Jamoa (11 kishi)
+## Jamoa (10 kishi)
 
 | Kim | GitHub | Rol | Branch | O'z fayllari |
 |---|---|---|---|---|
-| **Ikrom** | @Ikrombek14 | Team Lead | `main` | PR review, merge |
+| **Ikrom** (boshliq) | @Ikrombek14 | Team Lead + **domen/Payme** | `main` | PR review, merge; oxirida **SavdoGo** domeni va **Payme/Click** ni o'zi sozlaydi |
 | **J.S** | @sattorovj756-create | DevOps / Deploy | `feature/devops` | `.github/workflows/`, deploy |
 | **Mirzoxid** | @mirzoxid89 | UI/UX dizayner | `design/ui` | `docs/design/`, `frontend/public/` |
 | **Ibrohim** | @iboshchik | Frontend: **xaridor** qismi | `feature/front-katalog` | `frontend/src/app/(shop)/`, `components/shop/`, `lib/cart.ts` |
@@ -17,9 +17,8 @@
 | **Abdulloh** | @abdujaliliy | Backend: **baza + auth** | `feature/db-auth` | `backend/prisma/`, `src/routes/auth.js`, `src/middleware/`, `src/db.js` |
 | **Muzaffar** | @mabbosov12-hub | Backend: **mahsulotlar** | `feature/products-api` | `src/routes/products.js`, `src/routes/categories.js` |
 | **Samandar** | @samandarraxmatov725-hub | Backend: **buyurtmalar** | `feature/orders-api` | `src/routes/orders.js`, `src/telegram.js` |
-| **MuhammadAli** | @mxamidullaev858-art | **Dokumentatsiya** | `docs/hujjatlar` | `README.md`, `docs/` (SDD, UI matnlar, qo'llanma) |
+| **MuhammadAli** | @mxamidullaev858-art | **Dokumentatsiya + Security** | `docs/hujjatlar` | `README.md`, `docs/`, `docs/SECURITY.md` |
 | **No Name** | @muhammadfotih975-del | QA (test) | `qa/test` | `docs/TEST.md`, GitHub Issues |
-| **Boshliq** | — | Domen (SavdoGo), Payme/Click | — | Oxirida o'zi sozlaydi |
 
 > ⚠️ **Boshqa odamning fayliga tegmang.** Kerak bo'lsa — guruhda yozing.
 
@@ -38,10 +37,11 @@ AI bilan ishlashda unga avval shuni yozing:
 
 ## Birinchi vazifalar (kim boshlashi kerak)
 
-### 👑 Ikrom — Team Lead
+### 👑 Ikrom — Team Lead (boshliq)
 1. 09:30: hamma clone qilganini tekshirish
 2. 10:30 / 11:30 nazorat nuqtalari
 3. PR'larni ko'rib `main`ga merge (13:00, 17:00)
+4. Oxirida: **SavdoGo** domenini ulash + **Payme/Click** merchant sozlamalari
 
 ### 🚀 J.S — DevOps
 1. Baza (Neon/Supabase/server Postgres) → `DATABASE_URL`ni **Abdullohga shaxsiy xabar**
@@ -81,12 +81,21 @@ AI bilan ishlashda unga avval shuni yozing:
 3. `PATCH /orders/:id/status`
 4. Bonus: `src/telegram.js` — yangi buyurtma → botga xabar
 
-### 📚 MuhammadAli — Dokumentatsiya
+### 📚 MuhammadAli — Dokumentatsiya + **Security**
+**Dokumentatsiya:**
 1. `README.md` ni to'ldirish (skrinshotlar bilan)
 2. `docs/API.md` ni kuzatib yangilash
 3. `docs/UI-MATNLA.md` — interfeys matnlari (tayyor)
 4. `docs/QOLLANMA.md` — xaridor/sotuvchi qo'llanmasi
 5. `docs/DEPLOY.md` (J.S bilan), demo slaydlari
+
+**Security (asosiy rolingiz):**
+1. `docs/SECURITY.md` ni tuzatish va nazorat qilish
+2. Auth kodini tekshirish: JWT muddati, parol hash (bcrypt), `requireAuth`/`requireSeller` hamma joyda ishlayaptimi
+3. `.env` hech qachon repo'ga tushmaganini tekshirish (`.gitignore`)
+4. Xavfsizlik oynalari: rate-limit, validatsiya, XSS/SQL-injection, fayl yuklash cheklovlari
+5. Deploy'dan keyin: HTTPS, xato xabarlari sir ma'lumot oshirmasligi
+6. Har bir xavfsizlik topilmasini **GitHub Issue** qilib ochish
 
 ### 🧪 No Name — QA
 1. **11:30 gacha:** `docs/TEST.md`
