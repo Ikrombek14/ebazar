@@ -1,0 +1,84 @@
+# Ebazar CI: har bir PR va main'ga push'da frontend va backend tekshiriladi.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend (lint + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      # Build vaqtida backend kerak emas: mock rejimda yig'amiz.
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api
+      NEXT_PUBLIC_USE_MOCK: "true"
+    steps:
+      - name: Kodni olish
+        uses: actions/checkout@v4
+
+      # Lockfile bo'lsa, npm keshini shu fayl bo'yicha yoqamiz.
+      - name: Node 22 o'rnatish (kesh bilan)
+        if: hashFiles('frontend/package-lock.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # Lockfile hali yo'q bo'lsa, keshsiz o'rnatamiz (aks holda setup-node xato beradi).
+      - name: Node 22 o'rnatish (keshsiz)
+        if: hashFiles('frontend/package-lock.json') == ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Paketlarni o'rnatish
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  backend:
+    name: Backend (sintaksis tekshiruvi)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Kodni olish
+        uses: actions/checkout@v4
+
+      - name: Node 22 o'rnatish
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Paketlarni o'rnatish
+        run: npm ci
+
+      # Prisma qo'shilgandan keyin client generatsiya qilinadi.
+      - name: Prisma client generatsiya
+        if: hashFiles('backend/prisma/schema.prisma') != ''
+        run: npx prisma generate
+
+      - name: Sintaksis tekshiruvi
+        run: |
+          node --check src/index.js
+          # xargs biror fayl xato bo'lsa nol bo'lmagan kod qaytaradi (find -exec \; qaytarmaydi).
+          find src -name '*.js' -print0 | xargs -0 -n1 node --check
