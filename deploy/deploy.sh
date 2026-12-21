@@ -28,7 +28,8 @@ mkdir -p uploads
 # --- Frontend ---
 echo ">> Frontend: paketlar va build..."
 cd "$APP_DIR/frontend"
-npm ci
+# Lockfile hali yo'q bo'lsa npm install ishlatamiz (npm ci lockfile talab qiladi).
+if [[ -f package-lock.json ]]; then npm ci; else npm install --no-audit --no-fund; fi
 npm run build
 
 # --- pm2 orqali ishga tushirish / qayta yuklash ---
