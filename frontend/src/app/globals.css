@@ -1,26 +1,196 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-golos);
+  --font-heading: var(--font-unbounded);
+  --color-brand-text: var(--brand-text);
+  --color-mustard: var(--mustard);
+  --color-mustard-foreground: var(--mustard-foreground);
+  --color-success: var(--success);
+  --color-louvre: var(--louvre);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Ebazar design tokens — docs/design/DESIGN-SYSTEM.md */
+  --background: #f4f5f7;
+  --foreground: #16161a;
+  --card: #ffffff;
+  --card-foreground: #16161a;
+  --popover: #ffffff;
+  --popover-foreground: #16161a;
+  --primary: #e3202f;            /* brand red: only on things you can press */
+  --primary-foreground: #ffffff;
+  --brand-text: #c8102e;         /* red text/links on light surfaces */
+  --mustard: #e2a72e;            /* storefront canopy: deals, highlights */
+  --mustard-foreground: #16161a;
+  --secondary: #ebecef;
+  --secondary-foreground: #16161a;
+  --muted: #ebecef;
+  --muted-foreground: #5f6068;
+  --accent: #ebecef;
+  --accent-foreground: #16161a;
+  --success: #14805e;
+  --destructive: #c81e2a;
+  --border: #e2e3e7;
+  --input: #d6d7dc;
+  --ring: #e3202f;
+  --louvre: #1b1c20;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0f1012;
+  --foreground: #f2f2f3;
+  --card: #18191c;
+  --card-foreground: #f2f2f3;
+  --popover: #1d1e22;
+  --popover-foreground: #f2f2f3;
+  --primary: #e3202f;
+  --primary-foreground: #ffffff;
+  --brand-text: #ff6b74;
+  --mustard: #f0b94a;
+  --mustard-foreground: #16161a;
+  --secondary: #24252a;
+  --secondary-foreground: #f2f2f3;
+  --muted: #24252a;
+  --muted-foreground: #a0a1a8;
+  --accent: #24252a;
+  --accent-foreground: #f2f2f3;
+  --success: #3ccf91;
+  --destructive: #ff5a63;
+  --border: #2a2b30;
+  --input: #34353b;
+  --ring: #ff4552;
+  --louvre: #0a0a0c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Kirish animatsiyasi faqat html[data-intro] bo'lsa ko'rinadi (layout.tsx skripti qo'yadi). */
+.intro-splash {
+  display: none;
+}
+html[data-intro] .intro-splash {
+  display: flex;
+}
+html[data-intro] body {
+  overflow: hidden;
+}
+
+@layer base {
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+}
+
+/* Theme switch: one soft cross-fade via View Transitions (no-op where unsupported). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Peshtoq soyaboni: pastki cheti yarim doira qiyqimlar (CategoryStage). */
+.awning {
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 13px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 13px, transparent 13.5px) bottom / 28px 14px round no-repeat;
+}
+
+/* Karta rasmi -> mahsulot sahifasidagi rasm (use-morph.ts) */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Mavzu almashishi: yangi mavzu do'kon panjarasi (jaluzi) tirqishlaridan ochiladi. */
+@property --slat {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes slats {
+  from { --slat: 0px; }
+  to { --slat: 57px; }
+}
+html[data-theme-switch]::view-transition-old(root) {
+  animation: none;
+}
+html[data-theme-switch]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: slats 620ms cubic-bezier(0.3, 0, 0.1, 1) both;
+  mask-image: repeating-linear-gradient(172deg, #000 0 var(--slat), transparent var(--slat) 56px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  html[data-theme-switch]::view-transition-new(root) {
+    animation: none;
+    mask-image: none;
+  }
 }
