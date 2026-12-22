@@ -9,7 +9,20 @@ import { rank, synonymsFor } from "@/components/shop/search";
 export const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK === "true";
 
 /** API.md dagi Product + faqat namunada bor ixtiyoriy maydonlar. API'dan kelganda ular bo'lmaydi. */
-export type ShopProduct = Product & { oldPrice?: number; discount?: number; rating?: number; images?: string[] };
+export type ShopProduct = Product & {
+  oldPrice?: number;
+  discount?: number;
+  rating?: number;
+  images?: string[];
+  reviews?: Review[];
+  /** jo'natish muddati, kun: [eng kam, eng ko'p] */
+  shipDays?: number[];
+  /** 0 = qaytarib bo'lmaydi */
+  returnDays?: number;
+  /** 0 = kafolat yo'q, -1 = umrbod */
+  warrantyDays?: number;
+};
+export type Review = { rating: number; text: string; name: string; date: string };
 export type ShopCategory = Category & { image?: string };
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));

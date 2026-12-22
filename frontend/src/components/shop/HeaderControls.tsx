@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, Heart, LayoutGrid, Moon, Search, ShoppingBag, Sun, User, X } from "lucide-react";
+import { Bookmark, ChevronDown, Heart, LayoutGrid, Moon, Search, ShoppingBag, Sun, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -19,6 +19,7 @@ import { getSuggestions, imageUrl, type ShopCategory, type ShopProduct } from "@
 import { Flag } from "./Flags";
 import { useCategories } from "./use-categories";
 import { useFavorites } from "./use-favorites";
+import { useSavedSearches } from "./use-history";
 import { useCatalogText } from "./use-catalog-text";
 
 const LANG_LABEL: Record<Lang, string> = { uz: "O'zbekcha", ru: "Русский", en: "English" };
@@ -86,6 +87,8 @@ function Highlight({ text, q }: { text: string; q: string }) {
   );
 }
 
+const searchHref = (s: string) => `/?${new URLSearchParams({ search: s })}#katalog`;
+
 export function SearchBar() {
   const { t } = useT();
   const tx = useCatalogText();
@@ -97,6 +100,7 @@ export function SearchBar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [sugg, setSugg] = useState<Suggest | null>(null);
+  const saved = useSavedSearches();
   if (prevUrlQ !== urlQ) {
     // URL o'zgarsa (orqaga tugmasi, kategoriya), maydon ham yangilanadi
     setPrevUrlQ(urlQ);
@@ -121,17 +125,18 @@ export function SearchBar() {
 
   function go(value: string) {
     setOpen(false);
-    const next = new URLSearchParams(params.toString());
-    if (value.trim()) next.set("search", value.trim());
-    else next.delete("search");
-    next.delete("category");
-    const s = next.toString();
-    router.push(`/${s ? `?${s}` : ""}#katalog`);
+    // yangi qidiruv toza boshlanadi: eski toifa va filtrlar natijani yashirib qo'ymasin
+    const s = value.trim();
+    router.push(s ? searchHref(s) : "/#katalog");
   }
 
   const avail = term && sugg ? sugg : null;
   const shown = open ? avail : null;
-  const items: { key: string; href: string }[] = avail
+  // maydon bo'sh bo'lsa, tavsiya o'rnida saqlangan qidiruvlar turadi
+  const savedShown = open && !term && saved.length > 0;
+  const items: { key: string; href: string }[] = !term
+    ? saved.map((s, i) => ({ key: `s${i}`, href: searchHref(s) }))
+    : avail
     ? [
         ...avail.categories.map((c) => ({ key: `c${c.id}`, href: `/?category=${c.id}#katalog` })),
         ...avail.products.map((p) => ({ key: `p${p.id}`, href: `/products/${p.id}` })),
@@ -151,7 +156,7 @@ export function SearchBar() {
       role="search"
       onSubmit={(e) => {
         e.preventDefault();
-        if (shown && active >= 0 && items[active]) pick(items[active].href);
+        if ((shown || savedShown) && active >= 0 && items[active]) pick(items[active].href);
         else go(q);
       }}
       className="group/search relative flex h-11 w-full items-center rounded-xl border border-input bg-card transition-[border-color,box-shadow] focus-within:border-primary focus-within:ring-3 focus-within:ring-ring/20"
@@ -187,10 +192,10 @@ export function SearchBar() {
         placeholder={t.searchPlaceholder}
         aria-label={t.searchPlaceholder}
         role="combobox"
-        aria-expanded={!!shown}
+        aria-expanded={!!shown || savedShown}
         aria-controls="search-suggest"
         aria-autocomplete="list"
-        aria-activedescendant={shown && active >= 0 ? idOf(active) : undefined}
+        aria-activedescendant={(shown || savedShown) && active >= 0 ? idOf(active) : undefined}
         autoComplete="off"
         className="h-full min-w-0 flex-1 bg-transparent pr-2 pl-10 text-[0.95rem] outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
       />
@@ -202,7 +207,7 @@ export function SearchBar() {
             if (urlQ) go("");
           }}
           aria-label={t.resetFilters}
-          className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:text-foreground"
+          className="grid size-10 shrink-0 place-items-center rounded-lg text-muted-foreground hover:text-foreground"
         >
           <X className="size-4" />
         </button>
@@ -212,6 +217,37 @@ export function SearchBar() {
       </Button>
 
       <AnimatePresence>
+        {savedShown && (
+          <motion.div
+            key="saved"
+            id="search-suggest"
+            role="listbox"
+            aria-label={t.savedSearches}
+            onMouseDown={keepFocus}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(70vh,34rem)] overflow-y-auto rounded-2xl bg-popover p-2 text-popover-foreground shadow-2xl ring-1 ring-border"
+          >
+            <p className="px-3 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground">{t.savedSearches}</p>
+            {saved.map((s, i) => (
+              <button
+                key={s}
+                type="button"
+                id={idOf(i)}
+                role="option"
+                aria-selected={active === i}
+                onClick={() => pick(searchHref(s))}
+                onMouseEnter={() => setActive(i)}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition-colors ${active === i ? "bg-accent" : ""}`}
+              >
+                <Bookmark className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <span className="truncate">{s}</span>
+              </button>
+            ))}
+          </motion.div>
+        )}
         {shown && (
           <motion.div
             key="suggest"
@@ -344,8 +380,11 @@ export function ThemeToggle() {
         localStorage.setItem("theme", dark ? "dark" : "light");
       } catch {}
     };
-    if (document.startViewTransition) document.startViewTransition(apply);
-    else apply();
+    if (!document.startViewTransition) return apply();
+    const root = document.documentElement;
+    root.setAttribute("data-theme-switch", ""); // globals.css: jaluzi o'tishi faqat mavzu almashganda
+    const end = () => root.removeAttribute("data-theme-switch");
+    document.startViewTransition(apply).finished.then(end, end);
   }
   return (
     <Button variant="ghost" size="icon" onClick={toggle} className="size-10 rounded-xl" aria-label={`${t.themeLight} / ${t.themeDark}`}>
@@ -391,7 +430,7 @@ export function AccountAndCart() {
       </Button>
       <Button asChild variant={path === "/cart" ? "secondary" : "ghost"} className="relative h-10 gap-2 rounded-xl px-2.5 lg:px-3">
         <Link href="/cart" aria-label={t.cart}>
-          <ShoppingBag className="size-[19px]" />
+          <ShoppingBag data-cart-target="" className="size-[19px]" />
           <span className="hidden lg:inline">{t.cart}</span>
           <CountBadge count={count} className="max-lg:absolute max-lg:-top-0.5 max-lg:-right-0.5" />
         </Link>

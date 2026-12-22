@@ -12,7 +12,7 @@ export function Footer() {
           <Logo />
           <p className="text-sm text-muted-foreground">{t.footerNote}</p>
         </div>
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <nav className="-my-2 flex flex-wrap gap-x-6 text-sm [&>a]:inline-flex [&>a]:min-h-10 [&>a]:items-center">
           <Link href="/#katalog" className="hover:text-brand-text">{t.catalog}</Link>
           <Link href="/orders" className="hover:text-brand-text">{t.myOrders}</Link>
           <Link href="/register" className="hover:text-brand-text">{t.becomeSeller}</Link>

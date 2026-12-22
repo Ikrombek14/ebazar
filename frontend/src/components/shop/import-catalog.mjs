@@ -20,7 +20,22 @@ const CATS = [
 const catId = Object.fromEntries(CATS.map(([slug], i) => [slug, i + 1]));
 const catName = Object.fromEntries(CATS.map(([slug, name]) => [slug, name]));
 
-const res = await fetch("https://dummyjson.com/products?limit=0&select=title,description,category,price,discountPercentage,rating,stock,brand,images,thumbnail");
+// inglizcha matn o'rniga sonlar: interfeys ularni uch tilda o'zi yozadi
+const SHIP = {
+  "Ships overnight": [1, 1], "Ships in 1-2 business days": [1, 2], "Ships in 3-5 business days": [3, 5],
+  "Ships in 1 week": [7, 7], "Ships in 2 weeks": [14, 14], "Ships in 1 month": [30, 30],
+};
+// kunlarda; 0 = yo'q, -1 = umrbod
+const WARRANTY = {
+  "No warranty": 0, "1 week warranty": 7, "1 month warranty": 30, "3 months warranty": 90, "6 months warranty": 180,
+  "1 year warranty": 365, "2 year warranty": 730, "3 year warranty": 1095, "5 year warranty": 1825, "Lifetime warranty": -1,
+};
+const must = (map, key) => {
+  if (!(key in map)) throw new Error("Noma'lum qiymat: " + key);
+  return map[key];
+};
+
+const res = await fetch("https://dummyjson.com/products?limit=0&select=title,description,category,price,discountPercentage,rating,stock,brand,images,thumbnail,reviews,shippingInformation,returnPolicy,warrantyInformation");
 const { products } = await res.json();
 
 const sellerIds = new Map();
@@ -42,7 +57,12 @@ const items = products.map((p) => {
     // faqat mock: API.md da yo'q, bo'lsa ko'rsatiladi
     oldPrice: discount > 0 ? old : undefined,
     discount: discount > 0 ? discount : undefined,
-    rating: Math.round(p.rating * 10) / 10,
+    // reyting = shu mahsulot sharhlarining o'rtachasi, sahifadagi sharhlar bilan mos keladi
+    rating: Math.round((p.reviews.reduce((a, r) => a + r.rating, 0) / p.reviews.length) * 10) / 10,
+    reviews: p.reviews.map((r) => ({ rating: r.rating, text: r.comment, name: r.reviewerName, date: r.date.slice(0, 10) })),
+    shipDays: must(SHIP, p.shippingInformation),
+    returnDays: parseInt(p.returnPolicy) || 0,
+    warrantyDays: must(WARRANTY, p.warrantyInformation),
     images: p.images.slice(0, 4),
   };
 });

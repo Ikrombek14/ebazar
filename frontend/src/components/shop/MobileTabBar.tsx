@@ -24,7 +24,7 @@ export function MobileTabBar() {
 
   return (
     <nav
-      aria-label="Asosiy menyu"
+      aria-label={t.mainMenu}
       className="fixed inset-x-0 bottom-0 z-40 flex h-16 border-t bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
       <Link href="/" className={item} data-active={path === "/"}>
@@ -70,7 +70,7 @@ export function MobileTabBar() {
       </Link>
       <Link href="/cart" className={item} data-active={path === "/cart"}>
         <span className="relative">
-          <ShoppingBag className="size-[22px]" />
+          <ShoppingBag data-cart-target="" className="size-[22px]" />
           <CountBadge count={count} className="absolute -top-1.5 -right-2.5" />
         </span>
         {t.cart}

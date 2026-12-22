@@ -61,6 +61,19 @@ shadcn/ui: `button`, `dropdown-menu`, `sheet`, `skeleton`, `input` (`components/
 - `prefers-reduced-motion` yoqilgan bo'lsa, hammasi o'chadi (kirish animatsiyasi ham).
 - Kutubxonalar: `motion` (animatsiya), `sonner` (xabarlar), `vaul` (telefonda pastdan chiquvchi oyna).
 
+### Imzo harakatlar
+| Harakat | Qachon | Fayl |
+|---|---|---|
+| Rasm "o'sishi" | Karta bosilganda rasm mahsulot sahifasidagi katta rasmga aylanadi, 420 ms | `use-morph.ts` |
+| Savatga uchish | "Savatga" bosilganda rasm yoy bo'ylab savat belgisiga uchadi, 620 ms | `fly-to-cart.ts` |
+| Jaluzi | Mavzu almashganda yangi mavzu panjara tirqishlaridan ochiladi, 620 ms | `globals.css` |
+| Atlas soyabon | Toifa ochilganda yuqoridan yoyiladi, 550 ms | `CategoryStage.tsx` |
+| Kartalar suzishi | Filtr va saralashda kartalar yangi joyiga boradi | `page.tsx` |
+| Aylanuvchi summa | Savatdagi summa o'zgarganda | `RollingPrice.tsx` |
+
+### Atlas ranglari
+Faqat toifa peshtoqida (`CategoryStage`), matn doim oq: anor `#7D1128`, feruza-ko'k `#0F4760`, zumrad `#0D5140`, binafsha `#46245F`, za'faron `#6B3410`.
+
 ## Mavzu va til
 - Mavzu: tizim sozlamasiga ergashadi, tugma bilan almashtiriladi (`localStorage.theme`). Sahifa ochilishida miltillamaydi.
 - Til: `uz` (asosiy), `ru`, `en` — `frontend/src/lib/i18n.tsx`. Cookie `lang`. Mahsulot va kategoriya nomlari API'dan qanday kelsa, shunday ko'rsatiladi.

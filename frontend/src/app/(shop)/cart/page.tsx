@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { changeQuantity, removeFromCart, useCart } from "@/lib/cart";
 import { formatPrice, useT } from "@/lib/i18n";
 import { imageUrl } from "@/lib/shop-data";
+import { RollingPrice } from "@/components/shop/RollingPrice";
 import { useCatalogText } from "@/components/shop/use-catalog-text";
 
 export default function Page() {
@@ -45,21 +46,21 @@ export default function Page() {
                 exit={{ opacity: 0, height: 0, transition: { duration: 0.2 } }}
                 className="flex gap-3 overflow-hidden p-3 sm:gap-4 sm:p-4"
               >
-                <Link href={`/products/${i.productId}`} className="size-20 shrink-0 overflow-hidden rounded-xl bg-muted md:size-24">
+                <Link href={`/products/${i.productId}`} aria-label={tx.title(i.productId, i.title)} className="size-20 shrink-0 overflow-hidden rounded-xl bg-muted md:size-24">
                   {/* eslint-disable-next-line @next/next/no-img-element -- rasm API yoki tashqi manzildan keladi */}
-                  <img src={imageUrl(i.image)} alt="" className="size-full object-cover" />
+                  <img src={imageUrl(i.image)} alt="" loading="lazy" width={96} height={96} className="size-full object-cover" />
                 </Link>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                     <Link href={`/products/${i.productId}`} className="line-clamp-2 text-[0.95rem] hover:text-brand-text">
                       {tx.title(i.productId, i.title)}
                     </Link>
-                    <p className="price shrink-0 font-bold">{formatPrice(i.price * i.quantity, t)}</p>
+                    <p className="price shrink-0 font-bold"><RollingPrice value={i.price * i.quantity} /></p>
                   </div>
                   {i.quantity > 1 && <p className="price mt-0.5 text-xs text-muted-foreground">{i.quantity} × {formatPrice(i.price, t)}</p>}
                   <div className="mt-auto flex items-center justify-between pt-3">
-                    <div className="flex h-9 items-center rounded-xl border" role="group" aria-label={t.qty}>
-                      <button type="button" onClick={() => changeQuantity(i.productId, -1)} aria-label={t.decrease} className="grid h-full w-9 place-items-center rounded-l-xl hover:bg-muted">
+                    <div className="flex h-11 items-center rounded-xl border" role="group" aria-label={t.qty}>
+                      <button type="button" onClick={() => changeQuantity(i.productId, -1)} aria-label={t.decrease} className="grid h-full w-11 place-items-center rounded-l-xl hover:bg-muted">
                         <Minus className="size-3.5" />
                       </button>
                       <span className="price w-8 text-center text-sm font-semibold">{i.quantity}</span>
@@ -68,7 +69,7 @@ export default function Page() {
                         onClick={() => changeQuantity(i.productId, 1)}
                         disabled={i.quantity >= i.stock}
                         aria-label={t.increase}
-                        className="grid h-full w-9 place-items-center rounded-r-xl hover:bg-muted disabled:opacity-35"
+                        className="grid h-full w-11 place-items-center rounded-r-xl hover:bg-muted disabled:opacity-35"
                       >
                         <Plus className="size-3.5" />
                       </button>
@@ -76,7 +77,8 @@ export default function Page() {
                     <button
                       type="button"
                       onClick={() => removeFromCart(i.productId)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-xl px-2 text-sm text-muted-foreground hover:text-destructive"
+                      aria-label={`${t.remove}: ${tx.title(i.productId, i.title)}`}
+                      className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-sm text-muted-foreground hover:text-destructive"
                     >
                       <Trash2 className="size-4" />
                       <span className="hidden sm:inline">{t.remove}</span>
@@ -103,7 +105,7 @@ function Summary({ count, total }: { count: number; total: number }) {
       </div>
       <div className="mt-2 flex items-baseline justify-between gap-3">
         <span className="text-lg font-semibold">{t.total}</span>
-        <span className="price font-heading text-xl font-extrabold tracking-[-0.03em] sm:text-2xl">{formatPrice(total, t)}</span>
+        <span className="price font-heading text-xl font-extrabold tracking-[-0.03em] sm:text-2xl"><RollingPrice value={total} /></span>
       </div>
       <Button asChild className="mt-5 h-12 w-full rounded-xl text-base font-semibold">
         <Link href="/checkout">{t.checkout}</Link>

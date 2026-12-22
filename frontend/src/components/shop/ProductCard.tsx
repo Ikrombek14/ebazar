@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { Star } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatPrice, useT } from "@/lib/i18n";
@@ -7,6 +8,7 @@ import { imageUrl, type ShopProduct } from "@/lib/shop-data";
 import { AddToCart } from "./AddToCart";
 import { FavoriteButton } from "./FavoriteButton";
 import { useCatalogText } from "./use-catalog-text";
+import { useMorphSource } from "./use-morph";
 
 /**
  * Tartib: rasm → narx → nom → reyting/sotuvchi → "Savatga". Narx birinchi o'qiladi.
@@ -16,13 +18,16 @@ export function ProductCard({ product, priority = false }: { product: ShopProduc
   const { t } = useT();
   const tx = useCatalogText();
   const title = tx.title(product.id, product.title);
+  const [morph, startMorph] = useMorphSource(product);
   const low = product.stock > 0 && product.stock <= 5;
   const out = product.stock <= 0;
 
   return (
     <article className="group relative flex w-full flex-col rounded-[1.1rem] bg-card p-2 shadow-[0_1px_2px_rgb(0_0_0/0.04)] ring-1 ring-border/70 transition-[box-shadow,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgb(0_0_0/0.25)]">
+      <ViewTransition name={morph} share="morph" default="none">
       <Link
         href={`/products/${product.id}`}
+        onClick={startMorph}
         className="relative block aspect-square overflow-hidden rounded-xl bg-muted/60 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         tabIndex={-1}
       >
@@ -43,6 +48,7 @@ export function ProductCard({ product, priority = false }: { product: ShopProduc
           </span>
         ) : null}
       </Link>
+      </ViewTransition>
 
       {/* yurakcha havola ichida emas: tugma ichma-ich bo'lsa, bosish sahifani ochib yuboradi */}
       <FavoriteButton id={product.id} title={title} className="absolute top-3.5 right-3.5 z-10" />
@@ -54,6 +60,7 @@ export function ProductCard({ product, priority = false }: { product: ShopProduc
         ) : null}
         <Link
           href={`/products/${product.id}`}
+          onClick={startMorph}
           className="mt-1 line-clamp-2 text-[0.9rem] leading-snug outline-none after:absolute after:inset-0 after:rounded-[1.1rem] after:content-[''] hover:text-brand-text focus-visible:underline"
         >
           {title}

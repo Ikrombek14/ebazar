@@ -2,24 +2,49 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { Banknote, CreditCard } from "lucide-react";
 import { toast } from "sonner";
 import { OVERLAY_MIN_MS, OrderOverlay } from "@/components/shop/OrderOverlay";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { clearCart, useCart } from "@/lib/cart";
 import { formatPrice, useT } from "@/lib/i18n";
-import { createOrder } from "@/lib/shop-data";
+import { createOrder, USE_MOCK } from "@/lib/shop-data";
 import { useCatalogText } from "@/components/shop/use-catalog-text";
 
 const PHONE_RE = /^\+998\d{9}$/;
+
+// Yozilgan ma'lumot shu oynada saqlanadi: kirish sahifasiga o'tib qaytganda qayta yozish shart emas.
+const DRAFT_KEY = "checkout-draft";
+type Form = { customerName: string; phone: string; address: string };
+const EMPTY: Form = { customerName: "", phone: "+998", address: "" };
+let draftCache: { raw: string | null; form: Form } = { raw: null, form: EMPTY };
+function readDraft(): Form {
+  let raw: string | null = null;
+  try {
+    raw = sessionStorage.getItem(DRAFT_KEY);
+  } catch {}
+  if (raw === draftCache.raw) return draftCache.form;
+  let form = EMPTY;
+  try {
+    const d = JSON.parse(raw ?? "{}") as Partial<Record<keyof Form, unknown>>;
+    const str = (k: keyof Form) => (typeof d[k] === "string" ? d[k] : EMPTY[k]);
+    form = { customerName: str("customerName"), phone: str("phone"), address: str("address") };
+  } catch {}
+  draftCache = { raw, form };
+  return form;
+}
+const noop = () => () => {};
 
 export default function Page() {
   const { t } = useT();
   const tx = useCatalogText();
   const router = useRouter();
   const { items, count, total } = useCart();
-  const [form, setForm] = useState({ customerName: "", phone: "+998", address: "" });
+  const draft = useSyncExternalStore(noop, readDraft, () => EMPTY);
+  const [edited, setEdited] = useState<Form | null>(null);
+  const form = edited ?? draft;
   const [errors, setErrors] = useState<Partial<Record<keyof typeof form, string>>>({});
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
@@ -33,7 +58,11 @@ export default function Page() {
   }, [items.length, done, router]);
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+    const next = { ...form, [k]: e.target.value };
+    setEdited(next);
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+    } catch {}
     setErrors((er) => ({ ...er, [k]: undefined }));
   };
 
@@ -62,7 +91,9 @@ export default function Page() {
       ]);
       setDone(true);
       clearCart();
+      setEdited(null);
       try {
+        sessionStorage.removeItem(DRAFT_KEY);
         sessionStorage.setItem("celebrate", String(order.id));
       } catch {}
       router.replace(`/checkout/success?id=${order.id}`);
@@ -82,6 +113,8 @@ export default function Page() {
     <div className="mx-auto max-w-5xl">
       <OrderOverlay open={flying !== null} images={flying ?? []} />
       <h1 className="font-heading text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{t.checkoutTitle}</h1>
+      {/* haqiqiy API buyurtma uchun xaridor tokenini talab qiladi, shuning uchun va'da faqat namunada */}
+      {USE_MOCK && <p className="mt-1.5 text-muted-foreground">{t.noSignup}</p>}
 
       <form onSubmit={submit} noValidate className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5 rounded-2xl border bg-card p-5 md:p-6">
@@ -103,6 +136,7 @@ export default function Page() {
               aria-invalid={!!errors.address}
             />
           </Field>
+          <Payment />
         </div>
 
         <aside className="rounded-2xl border bg-card p-5 lg:sticky lg:top-24">
@@ -132,6 +166,37 @@ export default function Page() {
         </aside>
       </form>
     </div>
+  );
+}
+
+/**
+ * Hozir faqat naqd to'lov ishlaydi. API.md da to'lov maydoni yo'q, shuning uchun tanlov serverga yuborilmaydi;
+ * Click va Payme backend tayyor bo'lgach yoqiladi.
+ */
+function Payment() {
+  const { t } = useT();
+  return (
+    <fieldset>
+      <legend className="mb-1.5 text-sm font-medium">{t.payment}</legend>
+      <div className="space-y-2">
+        <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-primary px-4 py-2.5 ring-1 ring-primary">
+          <input type="radio" name="payment" value="cash" defaultChecked className="size-[18px] accent-primary dark:[color-scheme:dark]" />
+          <Banknote className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span>
+            <span className="block font-medium">{t.payCash}</span>
+            <span className="block text-sm text-muted-foreground">{t.payCashHint}</span>
+          </span>
+        </label>
+        {["Click", "Payme"].map((name) => (
+          <label key={name} className="flex min-h-14 items-center gap-3 rounded-xl border bg-muted/50 px-4 py-2.5 text-muted-foreground">
+            <input type="radio" name="payment" value={name.toLowerCase()} disabled className="size-[18px] dark:[color-scheme:dark]" />
+            <CreditCard className="size-5 shrink-0" aria-hidden="true" />
+            <span className="flex-1 font-medium">{name}</span>
+            <span className="text-sm">{t.soon}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 

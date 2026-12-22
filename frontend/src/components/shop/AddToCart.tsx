@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { addToCart, changeQuantity, removeFromCart, useCart } from "@/lib/cart";
 import { useT } from "@/lib/i18n";
 import type { Product } from "@/lib/types";
+import { flyToCart } from "./fly-to-cart";
 import { useCatalogText } from "./use-catalog-text";
 
 const swap = {
@@ -64,7 +65,8 @@ export function AddToCart({ product, size = "md" }: { product: Product; size?: "
         ) : (
           <motion.div key="add" {...swap} className="w-full">
             <Button
-              onClick={() => {
+              onClick={(e) => {
+                flyToCart(e.currentTarget);
                 addToCart(product);
                 toast.success(t.added, {
                   description: tx.title(product.id, product.title),
