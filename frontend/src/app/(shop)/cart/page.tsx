@@ -7,9 +7,11 @@ import { Button } from "@/components/ui/button";
 import { changeQuantity, removeFromCart, useCart } from "@/lib/cart";
 import { formatPrice, useT } from "@/lib/i18n";
 import { imageUrl } from "@/lib/shop-data";
+import { useCatalogText } from "@/components/shop/use-catalog-text";
 
 export default function Page() {
   const { t } = useT();
+  const tx = useCatalogText();
   const { items, count, total } = useCart();
 
   if (items.length === 0) {
@@ -50,7 +52,7 @@ export default function Page() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                     <Link href={`/products/${i.productId}`} className="line-clamp-2 text-[0.95rem] hover:text-brand-text">
-                      {i.title}
+                      {tx.title(i.productId, i.title)}
                     </Link>
                     <p className="price shrink-0 font-bold">{formatPrice(i.price * i.quantity, t)}</p>
                   </div>

@@ -3,14 +3,19 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { SearchX } from "lucide-react";
 import { CanopyHero } from "@/components/shop/CanopyHero";
+import { CategoryRail } from "@/components/shop/CategoryRail";
 import { ProductCard, ProductCardSkeleton, gridClass } from "@/components/shop/ProductCard";
+import { PromoCarousel } from "@/components/shop/PromoCarousel";
 import { useCategories } from "@/components/shop/use-categories";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
-import { getProducts } from "@/lib/shop-data";
-import type { Product } from "@/lib/types";
+import { getProducts, type ShopProduct } from "@/lib/shop-data";
+import { useCatalogText } from "@/components/shop/use-catalog-text";
+
+const PAGE = 30; // bir yo'la 30 ta karta: 194 tasini birdan chizish sekin
 
 export default function Page() {
   return (
@@ -22,6 +27,7 @@ export default function Page() {
 
 function Home() {
   const { t } = useT();
+  const tx = useCatalogText();
   const params = useSearchParams();
   const category = params.get("category");
   const search = params.get("search");
@@ -29,7 +35,9 @@ function Home() {
   const [attempt, setAttempt] = useState(0);
   const key = `${category}|${search}|${attempt}`;
   // Natija qaysi so'rovga tegishli ekanini eslab qolamiz: kalit mos kelmasa, hali yuklanmoqda.
-  const [result, setResult] = useState<{ key: string; products: Product[] | null; error: boolean }>();
+  const [result, setResult] = useState<{ key: string; products: ShopProduct[] | null; error: boolean }>();
+  const [more, setMore] = useState({ key, n: PAGE });
+  const visible = more.key === key ? more.n : PAGE;
   const products = result?.key === key ? result.products : null;
   const error = result?.key === key && result.error;
 
@@ -45,30 +53,33 @@ function Home() {
 
   const filtered = Boolean(category || search);
   const activeCat = cats.find((c) => String(c.id) === category);
-  const heading = search ? t.resultsFor(search) : (activeCat?.name ?? t.catalog);
+  const heading = search ? t.resultsFor(search) : (activeCat ? tx.cat(activeCat.id, activeCat.name) : t.catalog);
 
   return (
-    <div className="space-y-8 md:space-y-10">
-      {!filtered && <CanopyHero count={products?.length ?? null} />}
+    <div className="space-y-6 md:space-y-8">
+      {!filtered && (
+        <>
+          <CanopyHero products={products} categoryCount={cats.length} />
+          {products && <PromoCarousel products={products} />}
+        </>
+      )}
 
       <section id="katalog" className="scroll-mt-32 space-y-5">
-        <nav aria-label={t.catalog} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
-          <Chip href={search ? `/?search=${encodeURIComponent(search)}#katalog` : "/#katalog"} active={!category}>
-            {t.allCategories}
-          </Chip>
-          {cats.map((c) => {
-            const qs = new URLSearchParams({ category: String(c.id) });
-            if (search) qs.set("search", search);
-            return (
-              <Chip key={c.id} href={`/?${qs}#katalog`} active={String(c.id) === category}>
-                {c.name}
-              </Chip>
-            );
-          })}
-        </nav>
+        <CategoryRail category={category} search={search} />
 
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-heading text-xl font-semibold tracking-[-0.02em] md:text-2xl">{heading}</h2>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.h2
+              key={heading}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+              className="font-heading text-xl font-semibold tracking-[-0.02em] md:text-2xl"
+            >
+              {heading}
+            </motion.h2>
+          </AnimatePresence>
           {products && <span className="price shrink-0 text-sm text-muted-foreground">{t.productsCount(products.length)}</span>}
         </div>
 
@@ -91,29 +102,44 @@ function Home() {
             }
           />
         ) : (
-          <div className={gridClass}>
-            {products.map((p, i) => (
-              <ProductCard key={p.id} product={p} priority={i < 5} />
-            ))}
-          </div>
+          <>
+            {/* toifa almashganda yangi to'r kartama-karta ko'tariladi (initial={false} qo'yilmaydi — aks holda animatsiya o'chadi) */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={key}
+                className={gridClass}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, y: 6, transition: { duration: 0.15 } }}
+              >
+                {products.slice(0, visible).map((p, i) => {
+                  const k = i % PAGE; // "yana ko'rsatish"da yangi qism ham ketma-ket chiqadi
+                  return (
+                    <motion.div
+                      key={p.id}
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: k < 12 ? k * 0.03 : 0.36, duration: 0.4, ease: [0.2, 0, 0, 1] }}
+                      className="flex"
+                    >
+                      <ProductCard product={p} priority={i < 5} />
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
+            {visible < products.length && (
+              <div className="flex flex-col items-center gap-2 pt-2">
+                <Button variant="outline" className="h-12 rounded-xl px-8 text-base font-semibold" onClick={() => setMore({ key, n: visible + PAGE })}>
+                  {t.showMore}
+                </Button>
+                <span className="price text-sm text-muted-foreground">{t.shownOf(visible, products.length)}</span>
+              </div>
+            )}
+          </>
         )}
       </section>
     </div>
-  );
-}
-
-function Chip({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      scroll={false}
-      aria-current={active ? "page" : undefined}
-      className={`flex h-10 shrink-0 items-center rounded-full border px-4 text-[0.92rem] font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/40 ${
-        active ? "border-foreground bg-foreground text-background" : "bg-card hover:border-foreground/40"
-      }`}
-    >
-      {children}
-    </Link>
   );
 }
 

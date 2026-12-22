@@ -4,22 +4,27 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { OVERLAY_MIN_MS, OrderOverlay } from "@/components/shop/OrderOverlay";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 import { clearCart, useCart } from "@/lib/cart";
 import { formatPrice, useT } from "@/lib/i18n";
 import { createOrder } from "@/lib/shop-data";
+import { useCatalogText } from "@/components/shop/use-catalog-text";
 
 const PHONE_RE = /^\+998\d{9}$/;
 
 export default function Page() {
   const { t } = useT();
+  const tx = useCatalogText();
   const router = useRouter();
   const { items, count, total } = useCart();
   const [form, setForm] = useState({ customerName: "", phone: "+998", address: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof typeof form, string>>>({});
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  // sumkaga uchadigan rasmlar: savat tozalanishidan oldin olib qo'yiladi
+  const [flying, setFlying] = useState<string[] | null>(null);
 
   // Bo'sh savat bilan bu sahifaga kelinsa, savatga qaytaramiz.
   useEffect(() => {
@@ -43,15 +48,23 @@ export default function Page() {
     if (Object.keys(next).length) return;
 
     setSending(true);
+    setFlying(items.map((i) => i.image));
     try {
-      const order = await createOrder({
-        customerName: form.customerName.trim(),
-        phone,
-        address: form.address.trim(),
-        items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
-      });
+      // javob tez kelsa ham Ebazar animatsiyasi oxirigacha ko'rinadi
+      const [order] = await Promise.all([
+        createOrder({
+          customerName: form.customerName.trim(),
+          phone,
+          address: form.address.trim(),
+          items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
+        }),
+        new Promise((r) => setTimeout(r, OVERLAY_MIN_MS)),
+      ]);
       setDone(true);
       clearCart();
+      try {
+        sessionStorage.setItem("celebrate", String(order.id));
+      } catch {}
       router.replace(`/checkout/success?id=${order.id}`);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -61,11 +74,13 @@ export default function Page() {
         toast.error(err instanceof ApiError && err.status !== 500 ? err.message : t.orderError);
       }
       setSending(false);
+      setFlying(null);
     }
   }
 
   return (
     <div className="mx-auto max-w-5xl">
+      <OrderOverlay open={flying !== null} images={flying ?? []} />
       <h1 className="font-heading text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{t.checkoutTitle}</h1>
 
       <form onSubmit={submit} noValidate className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
@@ -95,7 +110,7 @@ export default function Page() {
             {items.map((i) => (
               <li key={i.productId} className="flex justify-between gap-3">
                 <span className="line-clamp-1 text-muted-foreground">
-                  {i.title} <span className="price">× {i.quantity}</span>
+                  {tx.title(i.productId, i.title)} <span className="price">× {i.quantity}</span>
                 </span>
                 <span className="price shrink-0">{formatPrice(i.price * i.quantity, t)}</span>
               </li>

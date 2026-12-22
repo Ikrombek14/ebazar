@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { addToCart, changeQuantity, removeFromCart, useCart } from "@/lib/cart";
 import { useT } from "@/lib/i18n";
 import type { Product } from "@/lib/types";
+import { useCatalogText } from "./use-catalog-text";
 
 const swap = {
   initial: { opacity: 0, y: 6 },
@@ -17,6 +18,7 @@ const swap = {
 /** "Savatga" tugmasi. Qo'shilgandan keyin o'sha joyda son tanlagichga aylanadi. */
 export function AddToCart({ product, size = "md" }: { product: Product; size?: "md" | "lg" }) {
   const { t } = useT();
+  const tx = useCatalogText();
   const { items } = useCart();
   const inCart = items.find((i) => i.productId === product.id);
   const h = size === "lg" ? "h-12 text-base" : "h-10";
@@ -65,7 +67,7 @@ export function AddToCart({ product, size = "md" }: { product: Product; size?: "
               onClick={() => {
                 addToCart(product);
                 toast.success(t.added, {
-                  description: product.title,
+                  description: tx.title(product.id, product.title),
                   action: { label: t.undo, onClick: () => removeFromCart(product.id) },
                 });
               }}
