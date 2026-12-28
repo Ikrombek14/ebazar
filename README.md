@@ -27,7 +27,7 @@ cd backend && cp .env.example .env && npm install && npm run dev    # :4000
 cd frontend && cp .env.example .env.local && npm install && npm run dev  # :3000
 ```
 
-## Jamoa
-Ikrom (Team Lead) · J.S · Mirzoxid · Ibrohim · Doniyor · Abdulloh · Muzaffar · Samandar · MuhammadAli · No Name (QA)
+## Jamoa (5 kishi + AI)
+**MuhammadAli** (boshliq: qarorlar, hujjatlar, security) · AI (texnik rahbar) · Ibrohim (3D do'kon) · Abdulloh (admin panel + baza) · Mirzoxid (katalog + dizayn) · Ikrom (deploy, domen, to'lov, SEO)
 
 _README'ni MuhammadAli to'ldirib boradi._

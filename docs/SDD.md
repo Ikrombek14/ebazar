@@ -1,8 +1,10 @@
 # SDD — Ebazar loyiha spetsifikatsiyasi
 
-> **Software Design Document** · Versiya 1.0 · 2026-12-21
-> Muallif: MuhammadAli (@mxamidullaev858-art) · Holat: jamoa uchun
-> Tez ko'rish: [ROADMAP.md](../ROADMAP.md) · [ROLLAR.md](ROLLAR.md) · [API.md](API.md)
+> **Software Design Document** · Versiya 2.0 · 2026-12-29
+> Muallif: MuhammadAli (@mxamidullaev858-art) · **Barcha qarorlarni MuhammadAli qabul qiladi**
+> ⚠️ **Yangilangan:** jamoa **5 kishi + AI** (eski ismlar — J.S, Doniyor, Muzaffar, Samandar, No Name — loihadan chiqdi). Amaliy rollar → [ROLLAR.md](ROLLAR.md) · Reja → [BOSQICHLAR.md](BOSQICHLAR.md)
+> ⚠️ 4-6 bo'limlardagi "Boshlovchi" ustunidagi eski ismlar — faqat tarixiy; yangi egalik [ROLLAR.md](ROLLAR.md) da.
+> Tez ko'rish: [API.md](API.md)
 
 ---
 
@@ -19,8 +21,10 @@
 | Filiallar | 10 ta (manzillar `@Adres_inbazar` kanalida) |
 | Kafolat | 3–6 oy, almashtirish/qaytarish |
 | Veb-sayt / onlayn sotuv | **Yo'q** — shu loyiha ular uchun |
-| Domen | **SavdoGo** (boshliq o'zi sozlaydi) |
-| To'lov (Payme/Click) | Ikrom (boshliq) oxirida o'zi sozlaydi |
+| Domen | **SavdoGo** — Ikrom sozlaydi, qaror MuhammadAli |
+| To'lov (Payme/Click) | Ikrom oxirida sozlaydi, qaror MuhammadAli |
+
+**Asosiy g'oya (29.12.2026 yangilandi):** **3D do'kon** — xaridor zalda yurib tovar tanlaydi. Kim 3D ni xohlamasa — **oddiy katalogdan** shu narsalarni xarid qila oladi. Ikkalasi bitta bazadan ishlaydi: katalog = daromad kafolati, 3D = asosiy tajriba.
 
 **Hozirgi sotuv logikasi:** Telegram post → telefon qo'ng'iroq → qo'lda kelishuv → yetkazish.
 **Maqsad:** sayt/panel orqali onlayn buyurtma → avtomatik hisob-kitob.
@@ -44,26 +48,22 @@ statusni o'zgartiradi →   xabar/push           →   kuzatadi
 
 ---
 
-## 3. Bugungi MVP (1 kunlik hajm) — kim nima qiladi
+## 3. Bugungi MVP — kim nima qiladi (yangilangan 29.12.2026)
 
-**Asosiy ssenariy (shu ishlasa — kun muvaffaqiyatli):**
-`Ro'yxatdan o'tish → mahsulotni ko'rish → savatga qo'shish → buyurtma berish → sotuvchi buyurtmani ko'radi va statusni o'zgartiradi`
+**Asosiy ssenariy (shu ishlasa — muvaffaqiyatli):**
+`Ro'yxatdan o'tish → mahsulotni ko'rish → savatga qo'shish → buyurtma berish → admin buyurtmani ko'radi va statusni o'zgartiradi`
 
 | Blok | Vazifa | Ega | Branch |
 |---|---|---|---|
-| Baza | 5 ta jadval (users, categories, products, orders, order_items), Prisma migratsiya, seed | Abdulloh | `feature/db-auth` |
-| Auth | register / login / me, JWT, `requireAuth` / `requireSeller` | Abdulloh | `feature/db-auth` |
-| API: mahsulotlar | categories, products (list/get/create/update/delete), rasm yuklash | Muzaffar | `feature/products-api` |
-| API: buyurtmalar | POST /orders (narx bazadan, stock−), my, seller, status | Samandar | `feature/orders-api` |
-| Web: xaridor | Header/Footer, katalog, mahsulot, savat, checkout, "qabul qilindi" | Ibrohim | `feature/front-katalog` |
-| Web: auth + sotuvchi | login/register, "Mening buyurtmalarim", sotuvchi paneli (mahsulot + buyurtmalar) | Doniyor | `feature/front-seller` |
-| Dizayn | rang/shrift, logo, 5 ta ekran maketi | Mirzoxid | `design/ui` |
-| Deploy | bazа (Neon/Supabase), backend hosting, Vercel, CI | J.S | `feature/devops` |
-| QA | `docs/TEST.md`, regress, Issue ochish | No Name | `qa/test` |
-| Dokumentatsiya | README, API kuzatuv, UI matnlari, qo'llanma | MuhammadAli | `docs/hujjatlar` |
-| Boshqaruv | nazorat nuqtalari, merge, demo | Ikrom | `main` |
+| Baza + Auth | 5 ta jadval (Prisma), migratsiya, seed, register/login/me, JWT | Abdulloh + AI | `feature/admin` |
+| API (server) | categories, products, orders, rasm yuklash, xavfsizlik | AI | `main` (AI) |
+| Web: oddiy katalog | katalog, mahsulot, savat, checkout, "qabul qilindi", dizayn | Mirzoxid | `feature/katalog` |
+| **3D do'kon** | zal, polkalar, tovar tanlash, mobilda tezlik (asosiy goya) | Ibrohim | `feature/3d-store` |
+| Admin panel | Excel'dan tovar yuklash, rasmlar, polka, buyurtmalar | Abdulloh | `feature/admin` |
+| Deploy, domen, to'lov, SEO | server, HTTPS, SavdoGo, Payme/Click, SEO/GEO | Ikrom | `main` |
+| Dokumentatsiya, security, **qarorlar** | README, hujjatlar, audit, yakuniy qarorlar | **MuhammadAli** | `docs/hujjatlar` |
 
-> Batafsil kunlik jadval → [ROADMAP.md](../ROADMAP.md) · Tez qo'llanma → [ROLLAR.md](ROLLAR.md)
+> Batafsil reja → [BOSQICHLAR.md](BOSQICHLAR.md) · Tez qo'llanma → [ROLLAR.md](ROLLAR.md)
 
 ---
 
@@ -115,9 +115,9 @@ Next.js frontend (Vercel)  ──fetch──►  Express API (Render/VPS)  ─�
 |---|---|---|
 | Frontend | Next.js (App Router, TS, `src/`), Tailwind, shadcn/ui | Ibrohim, Doniyor |
 | Backend | Node.js + **Express 5** (ES modules), **Prisma + PostgreSQL** | Abdulloh, Muzaffar, Samandar |
-| Baza | PostgreSQL (Neon/Supabase yoki serverdagi) | J.S → Abdulloh |
-| Deploy | Vercel (frontend), Render/Railway/VPS (backend), CI — GitHub Actions | J.S |
-| Server (zaxira) | `161.97.134.205` (Ubuntu 24.04, Node+pm2+Nginx tayyor) | J.S |
+| Baza | PostgreSQL (serverda yoki Neon/Supabase) | AI → Abdulloh |
+| Deploy | Server (`161.97.134.205`), Nginx + pm2, HTTPS, CI | Ikrom + AI |
+| Server (asosiy) | `161.97.134.205` (Ubuntu 24.04, Node+pm2+Nginx tayyor) | Ikrom + AI |
 
 ---
 
@@ -146,8 +146,8 @@ order_items(id, orderId, productId, title, price, quantity)
 | Bosqich | Ishlar | Ega |
 |---|---|---|
 | **1. InBazar integratsiyasi** | InBazar katalogini yuklash (10 filial, real tovarlar), filial manzillari, kafolat matnlari | Ikrom + MuhammadAli |
-| **2. To'lov** | **Payme / Click** — boshliq o'zi sozlaydi (merchant kalitlari) | Ikrom (boshliq) |
-| **3. Domen** | **SavdoGo** domeniga ulash, HTTPS | J.S + Ikrom (boshliq) |
+| **2. To'lov** | **Payme / Click** — Ikrom sozlaydi (merchant kalitlari), qaror MuhammadAli | Ikrom |
+| **3. Domen** | **SavdoGo** domeniga ulash, HTTPS | Ikrom |
 | **4. Telegram** | Yangi buyurtma → kanal/botga xabar (`src/telegram.js`) | Samandar (bonus) |
 | **5. Bildirishnoma** | SMS (Eskiz.uz) yoki Telegram orqali status xabari | Samandar |
 | **6. Mobil ilova** | Flutter/React Native (alohida sprint) | Jamoa kelishadi |
@@ -162,7 +162,7 @@ order_items(id, orderId, productId, title, price, quantity)
 | Boshqa odamning faylini o'zgartirish → conflict | [ROLLAR.md](ROLLAR.md) dagi fayllar chegarasi; kerak bo'lsa guruhda so'rang |
 | API kechiksa → frontend to'xtaydi | `mock.ts` bilan ishlash (ROADMAP'da ko'zlangan) |
 | Baza kechiksa → hammasi kutadi | Abdulloh **10:30 gacha** PR ochadi (nazorat nuqtasi) |
-| Deploy kechiksa | J.S birinchi deployni 13:00 gacha qiladi |
+| Deploy kechiksa | Ikrom + AI birinchi deployni tezroq qiladi |
 | `.env` sirsi tarqalmasligi | Hech qachon commit qilmaslik; `DATABASE_URL` shaxsiy xabar orqali |
 
 ---
@@ -171,8 +171,8 @@ order_items(id, orderId, productId, title, price, quantity)
 
 | Savol | Holat |
 |---|---|
-| Domen nomi | ✅ **SavdoGo** — boshliq sozlaydi |
-| Payme/Click | ✅ Ikrom (boshliq) **oxirida** o'zi sozlaydi |
+| Domen nomi | ✅ **SavdoGo** — Ikrom sozlaydi (qaror: MuhammadAli) |
+| Payme/Click | ✅ Ikrom **oxirida** sozlaydi (qaror: MuhammadAli) |
 | InBazar filiallar ro'yxati | ⏳ CSV kerak (`@Adres_inbazar` dan) |
 | Kuryer logikasi | ⏳ MVP'da qo'lda, keyin avtomatlashtirish |
 | Mobil ilova muddati | ⏳ Jamoa kelishadi |

@@ -1,7 +1,8 @@
 # BOSQICHLAR — 0 dan odamlar ishlatishgacha (oddiy reja)
 
-> Versiya 1.0 · 2026-12-29 · Muallif: MuhammadAli
-> **Oddiy qoida:** har bosqichda **bitta maqsad** va **bitta "tayyor" belgisi** bor. Oldingi bosqich bitmasa, keyingisi boshlanmaydi.
+> Versiya 2.0 · 2026-12-29 · Muallif: MuhammadAli
+> **Qarorlar: MuhammadAli qabul qiladi.** Har bosqichda **bitta maqsad** va **bitta "tayyor" belgisi** bor. Oldingi bosqich bitmasa, keyingisi boshlanmaydi.
+> **G'oya:** 3D do'kon (asosiy) + oddiy katalog (kim 3D ni xohlamasa) — ikkalasi bir bazadan.
 > Jamoa, vazifalar → [ROLLAR.md](ROLLAR.md) · Xavfsizlik → [SECURITY.md](SECURITY.md) · API → [API.md](API.md)
 
 ---
@@ -22,7 +23,7 @@
 ## 1-bosqich — Baza + kirish (Abdulloh)
 
 **Nima qilinadi:**
-- [ ] PostgreSQL bazasi (J.S ochadi → `DATABASE_URL` Abdullohga **shaxsiy xabar**)
+- [ ] PostgreSQL bazasi (Ikrom yordamida AI ochadi → `DATABASE_URL` Abdullohga **shaxsiy xabar**)
 - [ ] Prisma: 5 jadval (`users, categories, products, orders, order_items`)
 - [ ] `register / login / me` — parol bcrypt bilan hashlanadi, JWT token qaytariladi
 - [ ] Seed: kategoriyalar, 1 ta sotuvchi, 1 ta xaridor, mahsulotlar
@@ -31,7 +32,7 @@
 
 ---
 
-## 2-bosqich — API (Muzaffar + Samandar)
+## 2-bosqich — API (AI yozadi, Abdulloh baza bilan)
 
 **Nima qilinadi:**
 - [ ] Mahsulotlar: `GET /products` (qidiruv, kategoriya), `GET /products/:id`, CRUD (faqat o'z mahsuloti)
@@ -42,30 +43,31 @@
 
 ---
 
-## 3-bosqich — Frontend (Ibrohim + Doniyor + Mirzoxid)
+## 3-bosqich — Frontend: oddiy katalog (Mirzoxid + Abdulloh)
 
 **Nima qilinadi:**
 - [ ] Dizayn: ranglar, shrift, logo (Mirzoxid)
-- [ ] Xaridor: katalog → mahsulot → savat → checkout → "Buyurtma qabul qilindi" (Ibrohim)
-- [ ] Kirish/ro'yxat + sotuvchi paneli (Doniyor)
+- [ ] Katalog (oddiy ro'yxat): mahsulot → savat → checkout → "Buyurtma qabul qilindi" (Mirzoxid)
+- [ ] Admin panel: Excel'dan tovar yuklash, buyurtmalar (Abdulloh)
 - [ ] Avval `mock.ts` bilan, API tayyor bo'lgach haqiqiy API'ga ulanadi
 
-**Tayyor belgisi:** brauzerda asosiy ssenariy visual ravishda ishlaydi.
+**Tayyor belgisi:** brauzerda asosiy ssenariy (katalogdan xarid) visual ravishda ishlaydi.
+**Muhim:** shu bosqichdagi katalog — **daromad kafolati**. 3D bo'lmasa ham sayt ishlaydi.
 
 ---
 
-## 4-bosqich — Birlashtirish + birinchi sinov (Ikrom nazorati, QA)
+## 4-bosqich — Birlashtirish + birinchi sinov (MuhammadAli nazorati)
 
 **Nima qilinadi:**
-- [ ] Barcha branch'lardan **PR** → Ikrom review → `main`ga merge
+- [ ] Barcha branch'lardan **PR** → MuhammadAli review → `main`ga merge
 - [ ] Backend + frontend lokalda birga ishlaydi
-- [ ] QA (No Name): asosiy yo'l Postman + brauzerda tekshiriladi, xatolar → **GitHub Issue**
+- [ ] Mirzoxid: asosiy yo'l brauzerda tekshiriladi, xatolar → **GitHub Issue**
 
 **Tayyor belgisi:** bitta kompyuterdan to'liq xarid qilish mumkin (barcha PR'lar merge bo'lgan).
 
 ---
 
-## 5-bosqich — Deploy (serverga joylash) — J.S
+## 5-bosqich — Deploy (serverga joylash) — Ikrom (AI yordamida)
 
 **Nima qilinadi:**
 - [ ] Server: `161.97.134.205` (tayyor: Nginx + pm2) yoki Vercel (frontend) + backend hosting
@@ -78,7 +80,7 @@
 
 ---
 
-## 6-bosqich — Domen + To'lov (BOSHLOQ — Ikrom o'zi sozlaydi)
+## 6-bosqich — Domen + To'lov — Ikrom bajaradi, **qaror MuhammadAli'niki**
 
 ### Domen (SavdoGo)
 1. SavdoGo'da domen ro'yxatdan o'tkaziladi (yoki ulanadi)
@@ -118,7 +120,7 @@
 
 ---
 
-## 8-bosqich — Xavfsizlik audit + yakuniy sinov (MuhammadAli + QA)
+## 8-bosqich — Xavfsizlik audit + yakuniy sinov (MuhammadAli)
 
 **Nima qilinadi:**
 - [ ] [SECURITY.md](SECURITY.md) checklari to'liq o'tiladi (.env, JWT, bcrypt, rate-limit, webhook imzosi)
@@ -142,15 +144,29 @@
 
 ---
 
+## 9A — 3D do'kon (ASOSIY GOYA, Ibrohim) 🕹
+
+> 3D — loihaning asosiy g'oyasi, lekin **katalogdan keyin** quriladi, chunki katalog = daromad. Ikkalasi **bir xil bazadan** ishlaydi.
+
+**Nima qilinadi:**
+- [ ] Bitta polkali sinov zali (Three.js) — avval telefonda tezligi sinovdan o'tadi
+- [ ] Zal, polkalar, tovar tanlash, kartochka (rasm, narx, o'lcham, qoldiq)
+- [ ] 3D'dagi **har bir harakat** oddiy katalogda ham bor (savat, buyurtma — bitta API)
+- [ ] Xaridor 3D'ni xohlamasa → oddiy katalogdan **shu narsani** xarid qilaveradi
+- [ ] Arzon telefon + sekin internetda **qotmasligi** shart (3-haftada emas, boshidan sinov)
+
+**Tayyor belgisi:** telefonda 3D zalda yurib, tovar tanlab, buyurtma berish mumkin — va xuddi shu narsa oddiy katalogda ham ishlaydi.
+
+---
+
 ## 10-bosqich — Keyingi qo'shimchalar (launch'dan keyin, navbatma-navbat)
 
 | # | Ish | Kim |
 |---|---|---|
-| 1 | Telegram bot: yangi buyurtma → kanalga xabar | Samandar |
-| 2 | SMS bildirishnoma (Eskiz.uz) | Samandar |
-| 3 | Filiallar bo'yicha stok, kuryer statuslari | Samandar + Abdulloh |
-| 4 | Mobil ilova (Flutter) — alohida sprint | Jamoa |
-| 5 | 3D do'kon (taklif) — alohida loyiha sifatida | Ikrom qaror qiladi |
+| 1 | Telegram bot: yangi buyurtma → kanalga xabar | AI + Ikrom |
+| 2 | SMS bildirishnoma (Eskiz.uz) | AI + Ikrom |
+| 3 | Filiallar bo'yicha stok, kuryer statuslari | Abdulloh + AI |
+| 4 | Mobil ilova (Flutter) — alohida sprint | MuhammadAli qaror qiladi |
 
 ---
 
@@ -159,16 +175,17 @@
 | Bosqich | Nima bitadi | Ega |
 |---|---|---|
 | 0 | Tayyorlash, rollar, hujjatlar | Hamma |
-| 1 | Baza + auth | Abdulloh |
-| 2 | API | Muzaffar, Samandar |
-| 3 | Frontend ekranlari | Ibrohim, Doniyor, Mirzoxid |
-| 4 | Birlashtirish, PR merge | Ikrom |
-| 5 | Deploy + HTTPS | J.S |
-| 6 | **Domen (SavdoGo) + To'lov (Payme/Click)** | **Ikrom** |
+| 1 | Baza + auth | Abdulloh + AI |
+| 2 | API | AI |
+| 3 | **Oddiy katalog** (daromad kafolati) | Mirzoxid, Abdulloh |
+| 4 | Birlashtirish, PR merge | MuhammadAli |
+| 5 | Deploy + HTTPS | Ikrom + AI |
+| 6 | **Domen (SavdoGo) + To'lov (Payme/Click)** | **Ikrom** (qaror: MuhammadAli) |
 | 7 | **SEO** | MuhammadAli + Ikrom |
 | 8 | Xavfsizlik audit | MuhammadAli |
 | 9 | **Launch — odamlar ishlaydi** | Hamma |
-| 10 | Bot, SMS, mobil, 3D | Navbatma-navbat |
+| 9A | **3D do'kon (asosiy goya)** | Ibrohim |
+| 10 | Bot, SMS, filiallar, mobil | Navbatma-navbat |
 
 **Asosiy ssenariy (hamma bosqich bitgandan keyin):**
 `Ro'yxatdan o'tish → mahsulotni ko'rish → savatga → buyurtma → to'lov → sotuvchi statusni o'zgartiradi`

@@ -1,5 +1,7 @@
 # 🛒 Ebazar — Roadmap
 
+> ⚠️ **29.12.2026: LOYIHA O'ZGARDI.** Jamoa **5 kishi + AI**: MuhammadAli (boshliq — barcha qarorlar), AI (texnik rahbar), Ibrohim (3D do'kon), Abdulloh (admin+baza), Mirzoxid (katalog+dizayn), Ikrom (deploy, SavdoGo, Payme/Click, SEO). Eski jamoa (J.S, Doniyor, Muzaffar, Samandar, QA) chiqdi. **G'oya:** 3D do'kon + oddiy katalog (bitta baza). **Yangi manba:** [docs/BOSQICHLAR.md](docs/BOSQICHLAR.md) va [docs/ROLLAR.md](docs/ROLLAR.md). Quyidagi matn tarixiy (bitta kunlik sprint rejasi) — amaliy qoidalar shu ikki faylda.
+
 > **Clone qilgan har bir kishi shu faylni boshidan oxirigacha o'qiydi.** Keyin faqat o'z bo'limidagi vazifalarni tartib bilan bajaradi.
 > Kun oxiridagi maqsad: xaridor mahsulotni ko'radi, savatga soladi va buyurtma beradi. Sotuvchi mahsulot qo'shadi va buyurtmani ko'radi. Sayt internetda ochiladi.
 

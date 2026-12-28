@@ -1,6 +1,6 @@
 # AI yordamchi uchun qoidalar (Claude, Cursor, Copilot, Codex...)
 
-Bu Ebazar: 9 kishilik jamoa bitta kunda quradigan marketplace. Har bir odamning o'z roli va fayllari bor.
+Bu Ebazar: **5 kishilik jamoa** (MuhammadAli = boshliq, qarorlar; AI = texnik rahbar) onlayn bozor. **G'oya: 3D do'kon + oddiy katalog** (bitta baza). Har bir odamning o'z roli va fayllari bor. Amaliy rollar → `docs/ROLLAR.md`, reja → `docs/BOSQICHLAR.md`.
 
 ## Ishni boshlashdan oldin
 1. `ROADMAP.md` ni o'qi: foydalanuvchining roli, branch'i va **tegishli fayllari** shu yerda.
