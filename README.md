@@ -7,9 +7,13 @@ Onlayn bozor: sotuvchilar mahsulot joylaydi, xaridorlar savatga solib buyurtma b
 | Hujjat | Nima uchun |
 |---|---|
 | [ROADMAP.md](ROADMAP.md) | Kim nima qiladi, tartib, vaqt, qoidalar |
+| [docs/BOSQICHLAR.md](docs/BOSQICHLAR.md) | **0 dan launch'gacha bosqichma-bosqich reja** |
 | [docs/ROLLAR.md](docs/ROLLAR.md) | Jamoa, har bir kishining vazifasi (tez qo'llanma) |
 | [docs/SDD.md](docs/SDD.md) | Loyiha spetsifikatsiyasi: kim, nima, qachon, xavflar |
+| [docs/SENARYOLAR.md](docs/SENARYOLAR.md) | Foydalanuvchi senaryolari (xaridor/sotuvchi/admin) |
+| [docs/ADMIN-PANEL.md](docs/ADMIN-PANEL.md) | Admin/sotuvchi panel tuzilishi |
 | [docs/UI-MATNLA.md](docs/UI-MATNLA.md) | Interfeysdagi barcha matnlar (o'zbekcha) |
+| [docs/SECURITY.md](docs/SECURITY.md) | Xavfsizlik qoidalari va tekshiruv ro'yxati |
 | [docs/API.md](docs/API.md) | Frontend ↔ backend shartnomasi |
 | [docs/DATABASE.md](docs/DATABASE.md) | Baza jadvallari |
 | [docs/PROMPTS.md](docs/PROMPTS.md) | Ish bergan AI promptlar |
