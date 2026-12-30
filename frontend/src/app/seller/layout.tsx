@@ -1,4 +1,13 @@
-// EGASI: Doniyor — ROADMAP.md, 4-vazifa (menyu + faqat seller kira oladi)
-export default function SellerLayout({ children }: LayoutProps<"/seller">) {
-  return <div>{children}</div>;
+import { Suspense } from "react";
+import { ShopHeader } from "@/components/ShopHeader";
+
+export default function SellerLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <Suspense fallback={<div className="ikat-stripe" aria-hidden="true" />}>
+        <ShopHeader />
+      </Suspense>
+      <main className="mx-auto max-w-5xl flex-1 px-4 sm:px-6 py-8 w-full">{children}</main>
+    </>
+  );
 }
